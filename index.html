@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimchi Root Crunch — Brand Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #F3EDDD;
+    --cream-2: #ECE3CC;
+    --ink: #241F18;
+    --teal: #123B37;
+    --teal-2: #0C2B28;
+    --clay: #C1502E;
+    --clay-2: #A8401F;
+    --gold: #C79A3F;
+    --line: rgba(36,31,24,0.14);
+    --paper: #FBF8EF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--cream); color:var(--ink); font-family:'Space Grotesk',sans-serif;}
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(36,31,24,0.055) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px 80px;}
+  .mono{font-family:'JetBrains Mono',monospace; letter-spacing:0.04em;}
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    padding:56px 32px 40px;
+    border-bottom: 2px solid var(--ink);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{max-width:1180px; margin:0 auto; display:grid; grid-template-columns: 1fr 220px; gap:40px; align-items:end;}
+  .eyebrow{
+    font-size:12px; text-transform:uppercase; font-weight:600; letter-spacing:0.18em;
+    color:var(--clay-2); margin-bottom:14px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{content:''; width:22px; height:2px; background:var(--clay); display:inline-block;}
+  h1.brand{
+    font-family:'Fraunces',serif; font-weight:700; font-size:clamp(46px,7vw,84px);
+    line-height:0.92; letter-spacing:-0.01em; color:var(--teal-2);
+  }
+  .tagline{
+    font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:20px;
+    color:var(--clay-2); margin-top:14px;
+  }
+  .subline{font-size:14.5px; color:rgba(36,31,24,0.72); margin-top:8px; max-width:520px;}
+  .swicy{
+    display:inline-flex; align-items:center; gap:8px; margin-top:22px;
+    background:var(--clay); color:var(--paper); padding:8px 16px; border-radius:100px;
+    font-weight:600; font-size:12.5px; letter-spacing:0.08em;
+  }
+  .swicy .dot{width:7px; height:7px; border-radius:50%; background:var(--gold);}
+
+  /* jar signature */
+  .jar-box{display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .jar-label{font-size:10.5px; text-align:center; color:rgba(36,31,24,0.55); max-width:170px; line-height:1.4;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:56px 0 0;}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:26px;}
+  .sec-num{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--clay-2); border:1px solid var(--clay-2); border-radius:100px; padding:3px 10px;}
+  .sec-title{font-family:'Fraunces',serif; font-weight:600; font-size:26px; color:var(--teal-2);}
+  .sec-sub{font-size:13px; color:rgba(36,31,24,0.6); margin-left:auto; max-width:280px; text-align:right;}
+
+  /* ---------- STATEMENT BAND ---------- */
+  .statement{
+    background:var(--teal-2); color:var(--paper); border-radius:4px; padding:26px 32px;
+    font-family:'Fraunces',serif; font-style:italic; font-weight:500; font-size:20px;
+    line-height:1.4; margin-top:34px;
+  }
+
+  /* ---------- DIFFERENTIATORS ---------- */
+  .diff-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .diff-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:26px;
+    position:relative; cursor:pointer; perspective:1200px; min-height:148px;
+  }
+  .diff-card::before{
+    content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:var(--clay);
+    border-radius:6px 0 0 6px; z-index:2;
+  }
+  .diff-card .face{
+    transition: transform 0.5s cubic-bezier(.4,.2,.2,1), opacity 0.35s;
+    backface-visibility:hidden;
+  }
+  .diff-card .face.front{position:relative;}
+  .diff-card .face.back{
+    position:absolute; inset:0; padding:26px; opacity:0; pointer-events:none;
+  }
+  .diff-card.flipped .face.front{opacity:0; pointer-events:none;}
+  .diff-card.flipped .face.back{opacity:1; pointer-events:auto;}
+  .diff-card h3{font-family:'Fraunces',serif; font-size:18px; color:var(--teal-2); margin-bottom:8px;}
+  .diff-card p{font-size:13.8px; line-height:1.55; color:rgba(36,31,24,0.75);}
+  .diff-card .hint{position:absolute; bottom:14px; right:18px; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(36,31,24,0.35); font-family:'JetBrains Mono',monospace;}
+  .diff-card .back .k{font-family:'Fraunces',serif; font-style:italic; color:var(--clay-2); font-size:14.5px; margin-bottom:6px;}
+
+  /* ---------- QUADRANT ---------- */
+  .quad-shell{
+    display:grid; grid-template-columns: 1fr 300px; gap:28px; align-items:stretch;
+  }
+  .quad-plot{
+    background:var(--paper); border:1px solid var(--line); border-radius:6px;
+    padding:20px 24px 44px; position:relative; min-height:380px;
+  }
+  .axis-y-label{
+    position:absolute; left:14px; top:50%; transform:translateY(-50%) rotate(-90deg); transform-origin:left top;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(36,31,24,0.55); white-space:nowrap;
+  }
+  .axis-x-label{
+    position:absolute; bottom:14px; left:24px; right:24px; display:flex; justify-content:space-between;
+    font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(36,31,24,0.55);
+  }
+  .plot-area{position:relative; margin-left:26px; margin-top:6px; height:310px; border-left:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink);}
+  .plot-area::after{
+    content:''; position:absolute; left:50%; top:0; bottom:0; width:1px; background:repeating-linear-gradient(to bottom, rgba(36,31,24,0.3) 0 5px, transparent 5px 10px);
+  }
+  .plot-area::before{
+    content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:repeating-linear-gradient(to right, rgba(36,31,24,0.3) 0 5px, transparent 5px 10px);
+  }
+  .quad-tag{position:absolute; font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:rgba(36,31,24,0.4); font-weight:600;}
+  .qt-tl{top:10px; left:14px;}
+  .qt-tr{top:10px; right:14px; color:var(--clay-2);}
+  .qt-bl{bottom:10px; left:14px;}
+  .qt-br{bottom:10px; right:14px;}
+  .pt{position:absolute; display:flex; flex-direction:column; align-items:center; gap:6px; transform:translate(-50%,50%); cursor:pointer; background:none; border:none; padding:0; font-family:inherit;}
+  .pt .marker{width:12px; height:12px; border-radius:50%; background:var(--teal); border:2px solid var(--paper); box-shadow:0 0 0 1px var(--line); transition:transform 0.2s, box-shadow 0.2s;}
+  .pt .lbl{font-size:11.5px; white-space:nowrap; color:rgba(36,31,24,0.72); background:var(--paper); padding:1px 4px; transition:color 0.2s;}
+  .pt.hero .marker{width:20px; height:20px; background:var(--clay); box-shadow:0 0 0 5px rgba(193,80,46,0.18);}
+  .pt.hero .lbl{font-weight:700; color:var(--clay-2); font-size:13px;}
+  .pt:hover .marker, .pt.active .marker{transform:scale(1.35); box-shadow:0 0 0 6px rgba(18,59,55,0.14);}
+  .pt.hero:hover .marker, .pt.hero.active .marker{box-shadow:0 0 0 7px rgba(193,80,46,0.26);}
+  .pt.active .lbl{color:var(--clay-2); font-weight:700;}
+  .pt:focus-visible .marker{outline:2px solid var(--clay); outline-offset:2px;}
+
+  .quad-hint{font-size:11px; color:rgba(36,31,24,0.4); margin-top:-18px; margin-bottom:10px; font-family:'JetBrains Mono',monospace;}
+
+  .quad-side{display:flex; flex-direction:column; gap:14px;}
+  .side-card{
+    background:var(--teal-2); color:var(--paper); border-radius:6px; padding:20px 22px; flex:1;
+    display:flex; flex-direction:column; justify-content:center; transition:background 0.3s;
+  }
+  .side-card .k{font-family:'Fraunces',serif; font-style:italic; font-size:15px; color:var(--gold); margin-bottom:6px;}
+  .side-card p{font-size:13.5px; line-height:1.5; opacity:0.92;}
+  #sideDetail.is-brand{background:var(--clay-2);}
+  #sideDetail .k{transition:none;}
+
+  /* ---------- TARGET ---------- */
+  .target-grid{display:grid; grid-template-columns: 260px 1fr 1fr 1fr; gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .target-hero{
+    background:var(--teal-2); color:var(--paper); padding:28px 26px; display:flex; flex-direction:column; justify-content:center;
+  }
+  .target-hero .tlabel{font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:var(--gold); margin-bottom:10px;}
+  .target-hero .tname{font-family:'Fraunces',serif; font-weight:700; font-size:26px; line-height:1.15;}
+  .target-col{background:var(--paper); padding:26px 22px; border-left:1px solid var(--line);}
+  .target-col h4{font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--clay-2); margin-bottom:10px; font-weight:700;}
+  .target-col p{font-size:13.6px; line-height:1.55; color:rgba(36,31,24,0.78);}
+
+  /* ---------- STATS ---------- */
+  .stat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .stat-card{
+    background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:24px 20px;
+    text-align:left; position:relative; overflow:hidden;
+  }
+  .stat-card{transform:translateY(10px); opacity:0; transition:transform 0.5s ease, opacity 0.5s ease;}
+  .stat-card.in-view{transform:translateY(0); opacity:1;}
+  .stat-card .num{font-family:'Fraunces',serif; font-weight:700; font-size:38px; color:var(--clay); line-height:1;}
+  .stat-card .lbl{font-size:12.5px; margin-top:10px; color:rgba(36,31,24,0.68); line-height:1.45;}
+  .stat-card .tick{position:absolute; top:14px; right:16px; font-family:'JetBrains Mono',monospace; font-size:10px; color:rgba(36,31,24,0.35);}
+
+  /* ---------- CLOSING ---------- */
+  .closing{
+    margin-top:56px; background:var(--teal-2); border-radius:6px; padding:40px 36px;
+    text-align:center; position:relative;
+  }
+  .closing .eb{font-size:11px; text-transform:uppercase; letter-spacing:0.16em; color:var(--gold); margin-bottom:12px;}
+  .closing h2{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(22px,3vw,32px); color:var(--paper); max-width:760px; margin:0 auto; line-height:1.3;}
+  footer{text-align:center; padding:28px 0 0; font-size:11.5px; color:rgba(36,31,24,0.5); font-family:'JetBrains Mono',monospace;}
+
+  @media (max-width:860px){
+    .hero-inner{grid-template-columns:1fr;}
+    .jar-box{align-items:flex-start;}
+    .diff-grid, .stat-grid{grid-template-columns:1fr 1fr;}
+    .quad-shell{grid-template-columns:1fr;}
+    .target-grid{grid-template-columns:1fr; }
+    .target-col{border-left:none; border-top:1px solid var(--line);}
+    .sec-sub{display:none;}
+  }
+  @media (max-width:520px){
+    .diff-grid, .stat-grid{grid-template-columns:1fr;}
+  }
+
+  @media (prefers-reduced-motion: no-preference){
+    .bubble{animation: rise 4s linear infinite;}
+  }
+  @keyframes rise{
+    0%{transform:translateY(0); opacity:0;}
+    10%{opacity:0.9;}
+    90%{opacity:0.6;}
+    100%{transform:translateY(-46px); opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">DFW Fermented Foods · Brand-at-a-Glance</div>
+      <h1 class="brand">Kimchi Root<br>Crunch</h1>
+      <div class="tagline">Fermentation craft. Modern crunch.</div>
+      <div class="subline">Kettle-cooked root-vegetable chips · sweet potato + taro, seasoned with real fermented kimchi brine.</div>
+      <div class="swicy"><span class="dot"></span> SWICY — SWEET + SPICY</div>
+    </div>
+    <div class="jar-box">
+      <svg width="120" height="150" viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- jar lid -->
+        <rect x="38" y="8" width="44" height="12" rx="3" fill="#123B37"/>
+        <rect x="42" y="4" width="36" height="8" rx="2" fill="#0C2B28"/>
+        <!-- jar body -->
+        <path d="M32 20 H88 V118 C88 132 76 140 60 140 C44 140 32 132 32 118 Z" fill="#FBF8EF" stroke="#241F18" stroke-width="2"/>
+        <!-- brine fill -->
+        <clipPath id="jarClip">
+          <path d="M32 20 H88 V118 C88 132 76 140 60 140 C44 140 32 132 32 118 Z"/>
+        </clipPath>
+        <g clip-path="url(#jarClip)">
+          <rect x="30" y="58" width="60" height="90" fill="#C1502E" opacity="0.88"/>
+          <circle class="bubble" cx="48" cy="130" r="2.6" fill="#C79A3F"/>
+          <circle class="bubble" cx="62" cy="125" r="2" fill="#F3EDDD" style="animation-delay:1.1s"/>
+          <circle class="bubble" cx="72" cy="132" r="3" fill="#C79A3F" style="animation-delay:2.2s"/>
+          <circle class="bubble" cx="55" cy="120" r="1.8" fill="#F3EDDD" style="animation-delay:3s"/>
+        </g>
+        <path d="M32 20 H88 V118 C88 132 76 140 60 140 C44 140 32 132 32 118 Z" stroke="#241F18" stroke-width="2" fill="none"/>
+      </svg>
+      <div class="jar-label">Real fermented brine, not flavor dust</div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="statement">"Bold, authentically fermented flavor — without trading away ingredient integrity."</div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num mono">01</span>
+      <span class="sec-title">Two defensible differentiators</span>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card" tabindex="0" role="button" aria-label="Toggle detail: Real fermented kimchi brine" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+        <div class="face front">
+          <h3>Real fermented kimchi brine</h3>
+          <p>Dehydrated kimchi brine, gochugaru &amp; toasted sesame — real fermentation, not flavor dust.</p>
+        </div>
+        <div class="face back">
+          <div class="k">why it matters</div>
+          <p>Most "kimchi" chips get there with seasoning powder. Starting from an actual fermented brine is a claim on the bag that a flavor-dust competitor legally can't make.</p>
+        </div>
+        <span class="hint">tap to flip</span>
+      </div>
+      <div class="diff-card" tabindex="0" role="button" aria-label="Toggle detail: Multi-root vegetable base" onclick="this.classList.toggle('flipped')" onkeypress="if(event.key==='Enter')this.classList.toggle('flipped')">
+        <div class="face front">
+          <h3>Multi-root vegetable base</h3>
+          <p>Kettle-cooked sweet potato + taro for a dense, "architectural" crunch potato-only rivals can't match.</p>
+        </div>
+        <div class="face back">
+          <div class="k">why it matters</div>
+          <p>Two root vegetables cooked together create uneven, craggier chip structure than a single-potato line can replicate at the same kettle-cook process.</p>
+        </div>
+        <span class="hint">tap to flip</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num mono">02</span>
+      <span class="sec-title">Where we sit — the unclaimed corner</span>
+      <span class="sec-sub">Positioned against base composition and fermentation authenticity</span>
+    </div>
+    <div class="quad-hint">Click a brand on the plot to see how it compares →</div>
+    <div class="quad-shell">
+      <div class="quad-plot">
+        <div class="axis-y-label">Real fermented kimchi → Seasoned / simulated</div>
+        <div class="plot-area">
+          <span class="quad-tag qt-tl">Real ferment</span>
+          <span class="quad-tag qt-tr">Open white space</span>
+          <span class="quad-tag qt-bl">Seasoned</span>
+          <span class="quad-tag qt-br">Seasoned</span>
+
+          <!-- Kimchi Root Crunch: top right, hero -->
+          <button class="pt hero active" style="left:88%; bottom:88%;" data-key="hero" onclick="selectBrand('hero',this)">
+            <div class="marker"></div>
+            <div class="lbl">Kimchi Root Crunch</div>
+          </button>
+          <!-- Kimchips (rice): top left -->
+          <button class="pt" style="left:28%; bottom:70%;" data-key="kimchips" onclick="selectBrand('kimchips',this)">
+            <div class="marker"></div>
+            <div class="lbl">Kimchips (rice)</div>
+          </button>
+          <!-- Kettle Spicy Kimchi: bottom left -->
+          <button class="pt" style="left:22%; bottom:16%;" data-key="kettle" onclick="selectBrand('kettle',this)">
+            <div class="marker"></div>
+            <div class="lbl">Kettle Spicy Kimchi</div>
+          </button>
+          <!-- Terra / Trader Joe's: bottom right -->
+          <button class="pt" style="left:78%; bottom:14%;" data-key="terra" onclick="selectBrand('terra',this)">
+            <div class="marker"></div>
+            <div class="lbl">Terra / Trader Joe's</div>
+          </button>
+        </div>
+        <div class="axis-x-label"><span>Single-note base (potato / rice)</span><span>Multi-root blend</span></div>
+      </div>
+      <div class="quad-side">
+        <div class="side-card is-brand" id="sideDetail">
+          <div class="k" id="sideDetailTitle">Kimchi Root Crunch</div>
+          <p id="sideDetailBody">The only brand in the open white space: real fermented brine paired with a multi-root, kettle-cooked base.</p>
+        </div>
+        <div class="side-card">
+          <div class="k">the field</div>
+          <p>Kimchips leans on real ferment but a single rice base. Kettle Spicy Kimchi and Terra / Trader Joe's compete on simulated seasoning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num mono">03</span>
+      <span class="sec-title">Primary target</span>
+    </div>
+    <div class="target-grid">
+      <div class="target-hero">
+        <div class="tlabel">Primary Target</div>
+        <div class="tname">Flavor-Forward Explorer</div>
+      </div>
+      <div class="target-col">
+        <h4>Who</h4>
+        <p>Adults 22–40 with above-median discretionary income. Pays $5–6 for premium, trend-driven snacks.</p>
+      </div>
+      <div class="target-col">
+        <h4>Discovers via</h4>
+        <p>TikTok &amp; Instagram — where they decide what to eat, not just where they see ads.</p>
+      </div>
+      <div class="target-col">
+        <h4>Buys on</h4>
+        <p>Ingredient integrity, real global flavor &amp; bold taste — not health-halo claims.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="sec-num mono">04</span>
+      <span class="sec-title">Market signal</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="tick">GROWTH</span>
+        <div class="num"><span data-count-to="10.2" data-suffix="%">0%</span></div>
+        <div class="lbl">Potato-chip category CAGR (2019–23) — ~2× the next category</div>
+      </div>
+      <div class="stat-card">
+        <span class="tick">FIELD</span>
+        <div class="num"><span data-count-to="39" data-prefix="~" data-suffix="%">~0%</span></div>
+        <div class="lbl">Category revenue beyond the top-five brands — a fragmented, open field</div>
+      </div>
+      <div class="stat-card">
+        <span class="tick">PILOT</span>
+        <div class="num"><span data-count-to="2">0</span></div>
+        <div class="lbl">Pilot markets: Dallas–Fort Worth + Austin</div>
+      </div>
+      <div class="stat-card">
+        <span class="tick">PRICE</span>
+        <div class="num">Premium</div>
+        <div class="lbl">Priced above the $5.29 mainstream kimchi chip</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="closing">
+    <div class="eb">The one-line gap we own</div>
+    <h2>The only kettle-cooked, multi-root chip built on real fermented kimchi brine.</h2>
+  </div>
+
+  <footer>DFW FERMENTED FOODS · KIMCHI ROOT CRUNCH · DALLAS, TEXAS</footer>
+
+</div>
+
+<script>
+  // ---------- Quadrant: click-to-compare ----------
+  const brandData = {
+    hero: {
+      title: 'Kimchi Root Crunch',
+      body: 'The only brand in the open white space: real fermented brine paired with a multi-root, kettle-cooked base.',
+      brand: true
+    },
+    kimchips: {
+      title: 'Kimchips (rice)',
+      body: 'Real fermented base, same authenticity claim — but a single-note rice chip, without the multi-root architecture.',
+      brand: false
+    },
+    kettle: {
+      title: 'Kettle Spicy Kimchi',
+      body: 'Kettle-cooked like us, but built on simulated kimchi seasoning rather than an actual fermented brine.',
+      brand: false
+    },
+    terra: {
+      title: "Terra / Trader Joe's",
+      body: 'Shares the multi-root vegetable base, but flavor comes from seasoning, not real fermentation.',
+      brand: false
+    }
+  };
+
+  function selectBrand(key, el){
+    document.querySelectorAll('.pt').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    const data = brandData[key];
+    const panel = document.getElementById('sideDetail');
+    document.getElementById('sideDetailTitle').textContent = data.title;
+    document.getElementById('sideDetailBody').textContent = data.body;
+    panel.classList.toggle('is-brand', data.brand);
+  }
+
+  // ---------- Count-up + reveal on scroll ----------
+  const counters = document.querySelectorAll('[data-count-to]');
+  const statCards = document.querySelectorAll('.stat-card');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function animateCount(el){
+    const target = parseFloat(el.getAttribute('data-count-to'));
+    const prefix = el.getAttribute('data-prefix') || '';
+    const suffix = el.getAttribute('data-suffix') || '';
+    const isDecimal = String(target).includes('.');
+    if(prefersReduced){
+      el.textContent = prefix + target + suffix;
+      return;
+    }
+    const duration = 900;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = prefix + (isDecimal ? val.toFixed(1) : Math.round(val)) + suffix;
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in-view');
+        const counter = entry.target.querySelector('[data-count-to]');
+        if(counter && !counter.dataset.done){
+          counter.dataset.done = 'true';
+          animateCount(counter);
+        }
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  statCards.forEach(card => observer.observe(card));
+</script>
+
+</body>
+</html>
